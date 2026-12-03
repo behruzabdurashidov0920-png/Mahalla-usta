@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="i18n.css" />
+  <link rel="stylesheet" href="payment.css" />
 </head>
 <body>
 
@@ -416,8 +417,13 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow" data-i18n="pricing.eyebrow">Tariflar</p>
-          <h2 data-i18n="pricing.title">Ustalar uchun tariflar</h2>
-          <p class="section-sub" data-i18n="pricing.sub">Standart bepul — Pro esa ko'proq buyurtma, tezroq javob va pastroq komissiya beradi.</p>
+          <h2 id="pricing-title" data-i18n="pricing.title">Ustalar uchun tariflar</h2>
+          <p class="section-sub" id="pricing-sub" data-i18n="pricing.sub">Standart bepul — Pro esa ko'proq buyurtma, tezroq javob va pastroq komissiya beradi.</p>
+        </div>
+
+        <div class="audience-toggle reveal" role="group" aria-label="Kim uchun tariflar" data-i18n-aria="pricing.audienceAria">
+          <button type="button" class="at active" data-audience="master" aria-pressed="true" data-i18n="pricing.audienceMaster">Ustalar uchun</button>
+          <button type="button" class="at" data-audience="client" aria-pressed="false" data-i18n="pricing.audienceClient">Mijozlar uchun</button>
         </div>
 
         <div class="billing-toggle reveal" role="group" aria-label="To'lov davri" data-i18n-aria="aria.billing">
@@ -428,7 +434,7 @@
           </button>
         </div>
 
-        <div class="plan-grid">
+        <div class="plan-grid" data-plans="master">
           <article class="plan reveal" data-plan-id="standart">
             <h3 class="plan-name" data-i18n="plan.standart.name">Standart</h3>
             <p class="plan-desc" data-i18n="plan.standart.desc">Boshlash uchun yetarli — to'lov yo'q.</p>
@@ -442,7 +448,7 @@
               <li data-i18n="plan.standart.f3">12% platforma komissiyasi</li>
               <li data-i18n="plan.standart.f4">Email orqali qo'llab-quvvatlash</li>
             </ul>
-            <button class="btn btn-ghost btn-block" data-open-modal data-plan="standart" data-i18n="plan.standart.cta">Bepul boshlash</button>
+            <button class="btn btn-ghost btn-block" data-open-modal data-i18n="plan.standart.cta">Bepul boshlash</button>
           </article>
 
           <article class="plan plan--pro reveal" data-plan-id="pro">
@@ -461,7 +467,7 @@
               <li data-i18n="plan.pro.f4">8% komissiya va reyting tahlili</li>
               <li data-i18n="plan.pro.f5">24/7 telefon orqali yordam</li>
             </ul>
-            <button class="btn btn-light btn-block" data-open-modal data-plan="pro" data-i18n="plan.pro.cta">Proga obuna bo'lish</button>
+            <button class="btn btn-light btn-block" data-open-payment data-plan="pro" data-i18n="plan.pro.cta">Proga obuna bo'lish</button>
           </article>
 
           <article class="plan reveal" data-plan-id="biznes">
@@ -477,11 +483,70 @@
               <li data-i18n="plan.biznes.f3">5% komissiya</li>
               <li data-i18n="plan.biznes.f4">Shaxsiy menejer va oylik hisobot</li>
             </ul>
-            <button class="btn btn-ghost btn-block" data-open-modal data-plan="biznes" data-i18n="plan.biznes.cta">Biznes tarifini tanlash</button>
+            <button class="btn btn-ghost btn-block" data-open-payment data-plan="biznes" data-i18n="plan.biznes.cta">Biznes tarifini tanlash</button>
+          </article>
+        </div>
+
+        <div class="plan-grid" data-plans="client" hidden>
+          <article class="plan reveal" data-plan-id="clientfree">
+            <h3 class="plan-name" data-i18n="plan.clientfree.name">Bepul</h3>
+            <p class="plan-desc" data-i18n="plan.clientfree.desc">Buyurtma berish va ustalarni ko'rish uchun.</p>
+            <p class="plan-price">
+              <span class="amount" data-monthly="0" data-yearly="0">0</span>
+              <small data-i18n="pricing.perMonth">so'm / oy</small>
+            </p>
+            <ul class="plan-list">
+              <li data-i18n="plan.clientfree.f1">Xaritada ustalarni ko'rish</li>
+              <li data-i18n="plan.clientfree.f2">Standart qo'llab-quvvatlash</li>
+              <li data-i18n="plan.clientfree.f3">Buyurtma tarixi va holati</li>
+              <li data-i18n="plan.clientfree.f4">Manzilni xaritada belgilash</li>
+            </ul>
+            <button class="btn btn-ghost btn-block" data-open-modal data-plan="clientfree" data-i18n="plan.clientfree.cta">Bepul boshlash</button>
+          </article>
+
+          <article class="plan plan--pro reveal" data-plan-id="clientpro">
+            <span class="plan-flag" data-i18n="pricing.popular">Mashhur</span>
+            <h3 class="plan-name" data-i18n="plan.clientpro.name">Mijoz Pro</h3>
+            <p class="plan-desc" data-i18n="plan.clientpro.desc">Tez-tez usta chaqiradigan mijozlar uchun.</p>
+            <p class="plan-price">
+              <span class="amount" data-monthly="29000" data-yearly="23000">29 000</span>
+              <small data-i18n="pricing.perMonth">so'm / oy</small>
+            </p>
+            <ul class="plan-list">
+              <li data-i18n="plan.clientpro.f1">Shoshilinch buyurtmalar uchun ustuvorlik</li>
+              <li data-i18n="plan.clientpro.f2">Ustalar bilan cheklovsiz chat</li>
+              <li data-i18n="plan.clientpro.f3">Kengaytirilgan kafolat va yordam</li>
+              <li data-i18n="plan.clientpro.f4">Har oy 2 ta bepul maslahat</li>
+              <li data-i18n="plan.clientpro.f5">Buyurtma bo'yicha shaxsiy yordamchi</li>
+            </ul>
+            <button class="btn btn-light btn-block" data-open-payment data-plan="clientpro" data-i18n="plan.clientpro.cta">Mijoz Proga o'tish</button>
+          </article>
+
+          <article class="plan reveal" data-plan-id="clientfamily">
+            <h3 class="plan-name" data-i18n="plan.clientfamily.name">Oila</h3>
+            <p class="plan-desc" data-i18n="plan.clientfamily.desc">Bir oila uchun 4 tagacha profil.</p>
+            <p class="plan-price">
+              <span class="amount" data-monthly="49000" data-yearly="39000">49 000</span>
+              <small data-i18n="pricing.perMonth">so'm / oy</small>
+            </p>
+            <ul class="plan-list">
+              <li data-i18n="plan.clientfamily.f1">4 tagacha oila a'zosi profili</li>
+              <li data-i18n="plan.clientfamily.f2">Bitta to'lov — umumiy imtiyozlar</li>
+              <li data-i18n="plan.clientfamily.f3">Oila uchun ustuvor yordam</li>
+              <li data-i18n="plan.clientfamily.f4">Umumiy buyurtma tarixi</li>
+            </ul>
+            <button class="btn btn-ghost btn-block" data-open-payment data-plan="clientfamily" data-i18n="plan.clientfamily.cta">Oila tarifini tanlash</button>
           </article>
         </div>
 
         <p class="plans-footnote reveal" data-i18n="pricing.footnote">Tarifni istalgan payt almashtirish mumkin — yillik to'lovda 20% tejaysiz.</p>
+
+        <div class="pay-strip reveal">
+          <span class="pay-strip-label" data-i18n="pricing.secureNote">To'lov Payme, Click yoki Uzum orqali xavfsiz amalga oshiriladi.</span>
+          <span class="pay-badge pay-badge--payme">Payme</span>
+          <span class="pay-badge pay-badge--click">Click</span>
+          <span class="pay-badge pay-badge--uzum">Uzum</span>
+        </div>
       </div>
     </section>
 
@@ -740,7 +805,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="i18n.js"></script>
+  <script src="i18n-extra.js"></script>
+<script src="i18n.js"></script>
+  <script src="payment.js"></script>
   <script src="script.js"></script>
   <script src="agent.js"></script>
 </body>

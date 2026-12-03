@@ -222,10 +222,15 @@
     standart: { monthly: 0, yearly: 0, commission: 12 },
     pro: { monthly: 99000, yearly: 79000, commission: 8 },
     biznes: { monthly: 249000, yearly: 199000, commission: 5 },
+    clientfree: { monthly: 0, yearly: 0, commission: 0 },
+    clientpro: { monthly: 29000, yearly: 23000, commission: 0 },
+    clientfamily: { monthly: 49000, yearly: 39000, commission: 0 },
   };
 
-  const PLAN_ORDER = ["standart", "pro", "biznes"];
-  const PLAN_FEATURES = { standart: 4, pro: 5, biznes: 4 };
+  const CLIENT_PLANS = ["clientfree", "clientpro", "clientfamily"];
+  const MASTER_PLAN_ORDER = ["standart", "pro", "biznes"];
+  const CLIENT_PLAN_ORDER = ["clientfree", "clientpro", "clientfamily"];
+  const PLAN_FEATURES = { standart: 4, pro: 5, biznes: 4, clientfree: 4, clientpro: 5, clientfamily: 4 };
   const planName = (id) => t(`plan.${id}.name`);
   const billingWord = (billing) =>
     billing === "yearly" ? t("admin.aiReply.billingYearly") : t("admin.aiReply.billingMonthly");
@@ -330,17 +335,21 @@
     $("#pf-lastlogin").textContent = user.lastLoginAt ? formatDateTime(user.lastLoginAt) : "—";
 
     const plan = profile.plan;
+    const isClientUser = state.user.role === "Mijoz";
+    const displayPlanId = isClientUser && plan.id === "standart" ? "clientfree" : plan.id;
     const badge = $("#pf-plan-badge");
-    badge.className = `plan-badge plan-badge--${plan.id}`;
-    badge.textContent = planName(plan.id);
+    badge.className = `plan-badge plan-badge--${displayPlanId}`;
+    badge.textContent = planName(displayPlanId);
 
     $("#pf-plan-price").textContent = plan.price
       ? `${formatPrice(plan.price)} ${t("common.currency")} / ${billingWord(plan.billing)}`
       : t("admin.aiReply.plansFree");
 
-    $("#pf-plan-note").textContent = plan.id === "standart"
+    $("#pf-plan-note").textContent = displayPlanId === "standart"
       ? t("profile.plan.standardNote")
-      : `${t("profile.plan.commission")} ${plan.commission}%`;
+      : CLIENT_PLANS.includes(displayPlanId)
+        ? t(`plan.${displayPlanId}.desc`)
+        : `${t("profile.plan.commission")} ${plan.commission}%`;
   }
 
   function renderKpis() {
@@ -400,14 +409,18 @@
       chip.setAttribute("aria-pressed", String(active));
     });
 
-    $("#pf-plans").innerHTML = PLAN_ORDER.map((id) => {
+    const isClientUser = state.user.role === "Mijoz";
+    const planOrder = isClientUser ? CLIENT_PLAN_ORDER : MASTER_PLAN_ORDER;
+
+    $("#pf-plans").innerHTML = planOrder.map((id) => {
       const price = PLANS[id][state.billing];
-      const isCurrent = id === plan.id;
+      const isCurrent =
+        id === plan.id || (isClientUser && id === "clientfree" && plan.id === "standart");
       const features = Array.from({ length: PLAN_FEATURES[id] }, (_, i) => `<li>${t(`plan.${id}.f${i + 1}`)}</li>`).join("");
 
       const flag = isCurrent
         ? `<span class="pf-plan-flag">${t("profile.plan.currentBadge")}</span>`
-        : id === "pro"
+        : id === "pro" || id === "clientpro"
           ? `<span class="pf-plan-flag">${t("pricing.popular")}</span>`
           : "";
 
@@ -417,7 +430,7 @@
 
       const button = isCurrent
         ? `<button class="pf-plan-btn" type="button" disabled>${t("profile.plan.currentBadge")}</button>`
-        : `<button class="pf-plan-btn ${id === "pro" ? "pf-plan-btn--primary" : ""}" type="button" data-plan="${id}">${t("profile.plan.switch")}</button>`;
+        : `<button class="pf-plan-btn ${id === "pro" || id === "clientpro" ? "pf-plan-btn--primary" : ""}" type="button" data-plan="${id}">${t("profile.plan.switch")}</button>`;
 
       return `
         <article class="pf-plan ${isCurrent ? "is-current" : ""}">
@@ -430,46 +443,54 @@
     }).join("");
   }
 
-  async function switchPlan(planId) {
-    const { user } = state;
+  function switchPlan(planId) {
     const price = PLANS[planId][state.billing];
-    const confirmed = window.confirm(
-      `${t("profile.plan.confirmTitle")}\n${t("profile.plan.confirmText", {
-        plan: planName(planId),
-        price: price ? formatPrice(price) : t("admin.aiReply.plansFree"),
-        billing: billingWord(state.billing),
-      })}`
-    );
 
-    if (!confirmed) return;
-
-    if (!state.online) {
-      showToast(t("profile.toast.offline"));
+    if (price > 0) {
+      if (window.MuPayment) {
+        window.MuPayment.open(planId, { billing: state.billing, phone: state.user.phone });
+      } else {
+        showToast(t("profile.settings.failed"));
+      }
       return;
     }
 
-    try {
-      await request("/api/requests", {
-        method: "POST",
-        body: JSON.stringify({
-          kind: "subscription",
-          plan: planId,
-          billing: state.billing,
-          name: user.name,
-          phone: user.phone,
-          district: user.district,
-        }),
-      });
-
-      const response = await request("/api/profile");
-      state.profile = response.data.profile;
-      state.billing = state.profile.plan.billing === "yearly" ? "yearly" : "monthly";
-      renderAll();
-      showToast(t("profile.plan.changed", { plan: planName(planId) }));
-    } catch (error) {
-      showToast(t("profile.settings.failed"));
-    }
+    showToast(t("payment.freePlan"));
   }
+
+  document.addEventListener("mu:payment", async (event) => {
+    const detail = event.detail || {};
+    const planId = detail.plan;
+    if (!planId || !state.profile) return;
+
+    if (state.online) {
+      try {
+        const response = await request("/api/profile");
+        if (response && response.data && response.data.profile) {
+          state.profile = response.data.profile;
+          state.billing = state.profile.plan.billing === "yearly" ? "yearly" : "monthly";
+          renderAll();
+          return;
+        }
+      } catch (error) {
+        /* offline fallbackga o'tamiz */
+      }
+    }
+
+    const payment = detail.payment || {};
+    const fallbackPrice = PLANS[planId] ? PLANS[planId][state.billing] : 0;
+    state.profile.plan = {
+      ...state.profile.plan,
+      id: planId,
+      billing: payment.billing || state.billing,
+      price: payment.amount || fallbackPrice,
+      commission: PLANS[planId] ? PLANS[planId].commission : state.profile.plan.commission,
+      status: "active",
+    };
+    state.billing = state.profile.plan.billing === "yearly" ? "yearly" : "monthly";
+    renderAll();
+    showToast(t("profile.plan.changed", { plan: planName(planId) }));
+  });
 
   /* ---------- Settings ---------- */
   function fillForm() {

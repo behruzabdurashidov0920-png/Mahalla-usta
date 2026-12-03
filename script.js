@@ -318,6 +318,42 @@
 
   renderPrices();
 
+  /* ---------- Pricing audience (ustalar / mijozlar) ---------- */
+  const audienceButtons = Array.from(document.querySelectorAll("[data-audience]"));
+  const planGrids = Array.from(document.querySelectorAll("[data-plans]"));
+  const pricingTitle = document.getElementById("pricing-title");
+  const pricingSub = document.getElementById("pricing-sub");
+
+  function setAudience(audience) {
+    const isClient = audience === "client";
+
+    audienceButtons.forEach((btn) => {
+      const active = btn.dataset.audience === audience;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    planGrids.forEach((grid) => {
+      grid.hidden = grid.dataset.plans !== audience;
+    });
+
+    if (pricingTitle) {
+      pricingTitle.dataset.i18n = isClient ? "pricing.clientTitle" : "pricing.title";
+    }
+    if (pricingSub) {
+      pricingSub.dataset.i18n = isClient ? "pricing.clientSub" : "pricing.sub";
+    }
+
+    if (window.MuI18n) window.MuI18n.apply();
+    renderPrices();
+  }
+
+  audienceButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setAudience(btn.dataset.audience));
+  });
+
+  if (audienceButtons.length) setAudience("master");
+
   /* ---------- Modal ---------- */
   const modal = document.getElementById("modal");
   const modalFormView = document.getElementById("modal-form-view");

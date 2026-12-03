@@ -7,6 +7,13 @@
     { code: "uz", label: "O'zbekcha" },
     { code: "ru", label: "Русский" },
     { code: "en", label: "English" },
+    { code: "tr", label: "Türkçe" },
+    { code: "kk", label: "Қазақша" },
+    { code: "ky", label: "Кыргызча" },
+    { code: "tg", label: "Тоҷикӣ" },
+    { code: "ja", label: "日本語" },
+    { code: "ko", label: "한국어" },
+    { code: "ar", label: "العربية" },
   ];
 
   const DICT = {
@@ -172,12 +179,18 @@
         eyebrow: "Tariflar",
         title: "Ustalar uchun tariflar",
         sub: "Standart bepul — Pro esa ko'proq buyurtma, tezroq javob va pastroq komissiya beradi.",
+        audienceAria: "Kim uchun tariflar",
+        audienceMaster: "Ustalar uchun",
+        audienceClient: "Mijozlar uchun",
+        clientTitle: "Mijozlar uchun Pro",
+        clientSub: "Tez javob, kafolatlangan xizmat va oila a'zolari uchun qulay imkoniyatlar.",
         monthly: "Oylik",
         yearly: "Yillik",
         save: "−20%",
         perMonth: "so'm / oy",
         popular: "Mashhur",
         footnote: "Tarifni istalgan payt almashtirish mumkin — yillik to'lovda 20% tejaysiz.",
+        secureNote: "To'lov Payme, Click yoki Uzum orqali xavfsiz amalga oshiriladi.",
       },
       plan: {
         standart: {
@@ -208,6 +221,34 @@
           f3: "5% komissiya",
           f4: "Shaxsiy menejer va oylik hisobot",
           cta: "Biznes tarifini tanlash",
+        },
+        clientfree: {
+          name: "Bepul",
+          desc: "Buyurtma berish va ustalarni ko'rish uchun.",
+          f1: "Xaritada ustalarni ko'rish",
+          f2: "Standart qo'llab-quvvatlash",
+          f3: "Buyurtma tarixi va holati",
+          f4: "Manzilni xaritada belgilash",
+          cta: "Bepul boshlash",
+        },
+        clientpro: {
+          name: "Mijoz Pro",
+          desc: "Tez-tez usta chaqiradigan mijozlar uchun.",
+          f1: "Shoshilinch buyurtmalar uchun ustuvorlik",
+          f2: "Ustalar bilan cheklovsiz chat",
+          f3: "Kengaytirilgan kafolat va yordam",
+          f4: "Har oy 2 ta bepul maslahat",
+          f5: "Buyurtma bo'yicha shaxsiy yordamchi",
+          cta: "Mijoz Proga o'tish",
+        },
+        clientfamily: {
+          name: "Oila",
+          desc: "Bir oila uchun 4 tagacha profil.",
+          f1: "4 tagacha oila a'zosi profili",
+          f2: "Bitta to'lov — umumiy imtiyozlar",
+          f3: "Oila uchun ustuvor yordam",
+          f4: "Umumiy buyurtma tarixi",
+          cta: "Oila tarifini tanlash",
         },
       },
       why: {
@@ -282,6 +323,38 @@
         successTitle: "Rahmat!",
         successText: "So'rovingiz qabul qilindi. 15 daqiqada operatorimiz siz bilan bog'lanadi.",
         close: "Yopish",
+      },
+      payment: {
+        title: "To'lov",
+        sub: "Tarifni tanlang va qulay to'lov usulini ko'rsating.",
+        planLabel: "Tanlangan tarif",
+        total: "Jami to'lov",
+        providerLabel: "To'lov usuli",
+        payme: "Payme",
+        click: "Click",
+        uzum: "Uzum Bank",
+        card: "Bank kartasi",
+        phoneLabel: "Telefon raqam",
+        cardLabel: "Karta raqami",
+        cardPlaceholder: "8600 0000 0000 0000",
+        holderLabel: "Karta egasi",
+        holderPlaceholder: "ISM FAMILIYA",
+        pay: "To'lash",
+        processing: "To'lov amalga oshirilmoqda...",
+        successTitle: "To'lov qabul qilindi",
+        successText: "Rahmat! Obuna faollashtirildi. Tasdiqnoma {id} raqami bilan saqlandi.",
+        close: "Yopish",
+        secure: "To'lov ma'lumotlari shifrlangan va xavfsiz saqlanadi.",
+        demoNote: "Demo rejim: real pul yechilmaydi, to'lov oqimi simulyatsiya qilinadi.",
+        missingPhone: "Telefon raqamni to'liq kiriting.",
+        missingCard: "Karta raqamini to'liq kiriting.",
+        failed: "To'lovni amalga oshirib bo'lmadi. Qayta urinib ko'ring.",
+        offline: "Server bilan aloqa yo'q — to'lov demo rejimida tasdiqlandi.",
+        loginHint: "Obunani profilingizga bog'lash uchun tizimga kiring.",
+        freePlan: "Bu tarif bepul — to'lov talab qilinmaydi.",
+        currency: "so'm",
+        perMonth: "/ oy",
+        perYear: "/ yil",
       },
       toast: {
         phone: "Telefon raqamni to'liq kiriting",
@@ -821,12 +894,18 @@
         eyebrow: "Тарифы",
         title: "Тарифы для мастеров",
         sub: "Standart бесплатен — Pro даёт больше заказов, более быстрый отклик и меньшую комиссию.",
+        audienceAria: "Для кого тарифы",
+        audienceMaster: "Для мастеров",
+        audienceClient: "Для клиентов",
+        clientTitle: "Pro для клиентов",
+        clientSub: "Быстрый отклик, гарантированный сервис и удобные возможности для семьи.",
         monthly: "Помесячно",
         yearly: "За год",
         save: "−20%",
         perMonth: "сум / мес",
         popular: "Популярный",
         footnote: "Менять тариф можно в любой момент — при годовой оплате экономия 20%.",
+        secureNote: "Оплата безопасно проходит через Payme, Click или Uzum.",
       },
       plan: {
         standart: {
@@ -857,6 +936,34 @@
           f3: "Комиссия 5%",
           f4: "Личный менеджер и ежемесячный отчёт",
           cta: "Выбрать Бизнес",
+        },
+        clientfree: {
+          name: "Бесплатный",
+          desc: "Для заказа услуг и просмотра мастеров.",
+          f1: "Мастера на карте",
+          f2: "Стандартная поддержка",
+          f3: "История и статус заказов",
+          f4: "Адрес на карте или вручную",
+          cta: "Начать бесплатно",
+        },
+        clientpro: {
+          name: "Клиент Pro",
+          desc: "Для клиентов, которые часто вызывают мастеров.",
+          f1: "Приоритет для срочных заказов",
+          f2: "Безлимитный чат с мастерами",
+          f3: "Расширенная гарантия и поддержка",
+          f4: "2 бесплатные консультации в месяц",
+          f5: "Личный помощник по заказам",
+          cta: "Перейти на Клиент Pro",
+        },
+        clientfamily: {
+          name: "Семья",
+          desc: "До 4 профилей для одной семьи.",
+          f1: "До 4 профилей членов семьи",
+          f2: "Одна оплата — общие привилегии",
+          f3: "Приоритетная поддержка для семьи",
+          f4: "Общая история заказов",
+          cta: "Выбрать Семью",
         },
       },
       why: {
@@ -931,6 +1038,38 @@
         successTitle: "Спасибо!",
         successText: "Ваша заявка принята. Оператор свяжется с вами в течение 15 минут.",
         close: "Закрыть",
+      },
+      payment: {
+        title: "Оплата",
+        sub: "Выберите тариф и удобный способ оплаты.",
+        planLabel: "Выбранный тариф",
+        total: "К оплате",
+        providerLabel: "Способ оплаты",
+        payme: "Payme",
+        click: "Click",
+        uzum: "Uzum Bank",
+        card: "Банковская карта",
+        phoneLabel: "Номер телефона",
+        cardLabel: "Номер карты",
+        cardPlaceholder: "8600 0000 0000 0000",
+        holderLabel: "Владелец карты",
+        holderPlaceholder: "ИМЯ ФАМИЛИЯ",
+        pay: "Оплатить",
+        processing: "Обработка платежа...",
+        successTitle: "Оплата принята",
+        successText: "Спасибо! Подписка активирована. Подтверждение сохранено под номером {id}.",
+        close: "Закрыть",
+        secure: "Платёжные данные шифруются и хранятся безопасно.",
+        demoNote: "Демо-режим: реальные деньги не списываются, платёжный поток имитируется.",
+        missingPhone: "Введите номер телефона полностью.",
+        missingCard: "Введите номер карты полностью.",
+        failed: "Не удалось выполнить платёж. Попробуйте ещё раз.",
+        offline: "Нет связи с сервером — платёж подтверждён в демо-режиме.",
+        loginHint: "Войдите в аккаунт, чтобы привязать подписку к профилю.",
+        freePlan: "Этот тариф бесплатный — оплата не требуется.",
+        currency: "сум",
+        perMonth: "/ мес",
+        perYear: "/ год",
       },
       toast: {
         phone: "Введите номер телефона полностью",
@@ -1470,12 +1609,18 @@
         eyebrow: "Plans",
         title: "Plans for masters",
         sub: "Standart is free — Pro brings more orders, faster leads and a lower commission.",
+        audienceAria: "Who the plans are for",
+        audienceMaster: "For masters",
+        audienceClient: "For clients",
+        clientTitle: "Pro for clients",
+        clientSub: "Fast response, guaranteed service and convenient options for the whole family.",
         monthly: "Monthly",
         yearly: "Yearly",
         save: "−20%",
         perMonth: "UZS / month",
         popular: "Popular",
         footnote: "Switch plans any time — pay yearly and save 20%.",
+        secureNote: "Payments are processed securely via Payme, Click or Uzum.",
       },
       plan: {
         standart: {
@@ -1506,6 +1651,34 @@
           f3: "5% commission",
           f4: "Personal manager and monthly report",
           cta: "Choose Business",
+        },
+        clientfree: {
+          name: "Free",
+          desc: "For ordering services and browsing masters.",
+          f1: "See masters on the map",
+          f2: "Standard support",
+          f3: "Order history and status",
+          f4: "Set address on the map or manually",
+          cta: "Start for free",
+        },
+        clientpro: {
+          name: "Client Pro",
+          desc: "For clients who call masters often.",
+          f1: "Priority for urgent orders",
+          f2: "Unlimited chat with masters",
+          f3: "Extended warranty and support",
+          f4: "2 free consultations every month",
+          f5: "Personal order assistant",
+          cta: "Go Client Pro",
+        },
+        clientfamily: {
+          name: "Family",
+          desc: "Up to 4 profiles for one family.",
+          f1: "Up to 4 family member profiles",
+          f2: "One payment — shared benefits",
+          f3: "Priority support for the family",
+          f4: "Shared order history",
+          cta: "Choose Family",
         },
       },
       why: {
@@ -1580,6 +1753,38 @@
         successTitle: "Thank you!",
         successText: "Your request has been received. Our operator will contact you within 15 minutes.",
         close: "Close",
+      },
+      payment: {
+        title: "Payment",
+        sub: "Choose a plan and your preferred payment method.",
+        planLabel: "Selected plan",
+        total: "Total",
+        providerLabel: "Payment method",
+        payme: "Payme",
+        click: "Click",
+        uzum: "Uzum Bank",
+        card: "Bank card",
+        phoneLabel: "Phone number",
+        cardLabel: "Card number",
+        cardPlaceholder: "8600 0000 0000 0000",
+        holderLabel: "Card holder",
+        holderPlaceholder: "NAME SURNAME",
+        pay: "Pay",
+        processing: "Processing payment...",
+        successTitle: "Payment received",
+        successText: "Thank you! Your subscription is active. Confirmation {id} has been saved.",
+        close: "Close",
+        secure: "Payment details are encrypted and stored securely.",
+        demoNote: "Demo mode: no real money is charged, the payment flow is simulated.",
+        missingPhone: "Enter the full phone number.",
+        missingCard: "Enter the full card number.",
+        failed: "Payment could not be completed. Please try again.",
+        offline: "Server unavailable — the payment was confirmed in demo mode.",
+        loginHint: "Sign in to link the subscription to your profile.",
+        freePlan: "This plan is free — no payment needed.",
+        currency: "UZS",
+        perMonth: "/ month",
+        perYear: "/ year",
       },
       toast: {
         phone: "Enter the full phone number",
@@ -1958,6 +2163,17 @@
     },
   };
 
+  /* Qo'shimcha tillar alohida faylda (i18n-extra.js) saqlanadi.
+     Tarjima qilinmagan kalitlar avtomatik ingliz tiliga, keyin o'zbekchaga tushadi. */
+  const EXTRA = window.MuI18nExtra && typeof window.MuI18nExtra === "object"
+    ? window.MuI18nExtra
+    : {};
+  Object.keys(EXTRA).forEach((code) => {
+    if (!DICT[code]) DICT[code] = EXTRA[code];
+  });
+
+  const FALLBACK = ["en", "uz"];
+
   const VALID = new Set(LANGS.map((item) => item.code));
 
   function readLang() {
@@ -1991,18 +2207,25 @@
 
   function t(key, vars) {
     let value = lookup(lang, key);
-    if (value === undefined) value = lookup("uz", key);
+
+    for (const code of FALLBACK) {
+      if (value !== undefined) break;
+      value = lookup(code, key);
+    }
+
     if (value === undefined) return key;
     return interpolate(value, vars);
   }
 
   function has(key) {
-    return lookup(lang, key) !== undefined || lookup("uz", key) !== undefined;
+    return [lang, ...FALLBACK].some((code) => lookup(code, key) !== undefined);
   }
+
+  const COMMA_NUMBER_LANGS = new Set(["en", "ja", "ko", "ar", "tr"]);
 
   function formatNumber(value) {
     const n = Math.round(Number(value) || 0);
-    const grouped = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : " ");
+    const grouped = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, COMMA_NUMBER_LANGS.has(lang) ? "," : " ");
     return (n < 0 ? "-" : "") + grouped;
   }
 
@@ -2044,6 +2267,7 @@
     });
 
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     setDocumentTitle();
     syncSwitchers();
   }
@@ -2067,15 +2291,33 @@
       box.setAttribute("role", "group");
       box.setAttribute("aria-label", t("aria.lang"));
 
-      LANGS.forEach((item) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.dataset.lang = item.code;
-        button.textContent = item.code.toUpperCase();
-        button.title = item.label;
-        button.setAttribute("aria-label", item.label);
-        box.appendChild(button);
-      });
+      /* 10 ta til tugma sifatida header'ga sig'maydi — ixcham select ishlatamiz. */
+      if (LANGS.length > 4) {
+        const select = document.createElement("select");
+        select.className = "lang-select";
+        select.dataset.langSelect = "";
+        select.setAttribute("aria-label", t("aria.lang"));
+        select.title = t("aria.lang");
+
+        LANGS.forEach((item) => {
+          const option = document.createElement("option");
+          option.value = item.code;
+          option.textContent = `${item.code.toUpperCase()} · ${item.label}`;
+          select.appendChild(option);
+        });
+
+        box.appendChild(select);
+      } else {
+        LANGS.forEach((item) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.lang = item.code;
+          button.textContent = item.code.toUpperCase();
+          button.title = item.label;
+          button.setAttribute("aria-label", item.label);
+          box.appendChild(button);
+        });
+      }
     });
     syncSwitchers();
   }

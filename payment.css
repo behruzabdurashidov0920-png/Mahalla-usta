@@ -1,0 +1,370 @@
+/* MahallaUsta — to'lov modali, tarif auditoriyasi va to'lov belgilari */
+
+/* hidden atributi author display qoidalaridan ustun bo'lishi kerak */
+.plan-grid[hidden],
+.audience-toggle[hidden] {
+  display: none !important;
+}
+
+.mupay[hidden],
+.mupay [hidden] {
+  display: none !important;
+}
+
+/* ---------- Auditoriya almashtirgichi (ustalar / mijozlar) ---------- */
+.audience-toggle {
+  display: flex;
+  width: max-content;
+  gap: 4px;
+  margin: 0 auto 16px;
+  padding: 4px;
+  background: var(--mint-50);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.at {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
+}
+
+.at:hover { color: var(--g-700); }
+
+.at.active {
+  background: var(--white);
+  color: var(--g-700);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="dark"] .audience-toggle { background: #0F2118; }
+html[data-theme="dark"] .at.active { background: #1B3A28; color: #7CE7AE; }
+
+/* ---------- To'lov usullari chizig'i ---------- */
+.pay-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.pay-strip-label {
+  color: var(--muted);
+  font-size: .84rem;
+  margin-right: 4px;
+}
+
+.pay-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .01em;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.pay-badge--payme { color: #00A3E0; border-color: rgba(0, 163, 224, .35); }
+.pay-badge--click { color: #0A57C2; border-color: rgba(10, 87, 194, .3); }
+.pay-badge--uzum { color: #6B3FE0; border-color: rgba(107, 63, 224, .3); }
+
+html[data-theme="dark"] .pay-badge { background: #122719; }
+
+/* ---------- To'lov modali ---------- */
+body.mupay-open { overflow: hidden; }
+
+.mupay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.mupay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 20, 13, .55);
+  backdrop-filter: blur(4px);
+}
+
+.mupay-card {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  animation: mupay-in .24s var(--ease);
+}
+
+@keyframes mupay-in {
+  from { opacity: 0; transform: translateY(16px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.mupay-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--muted);
+  cursor: pointer;
+  z-index: 2;
+}
+
+.mupay-close:hover { color: var(--ink); }
+.mupay-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+[dir="rtl"] .mupay-close { right: auto; left: 14px; }
+
+.mupay-view { padding: 30px 26px 26px; }
+
+.mupay-title {
+  margin: 0 0 6px;
+  font-size: 1.45rem;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.mupay-sub {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.mupay-label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.mupay-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--mint-50);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.mupay-plan-name { display: block; font-size: .98rem; color: var(--ink); }
+
+.mupay-billing {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.mupay-bt {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mupay-bt.active {
+  background: linear-gradient(135deg, var(--g-500), var(--g-700));
+  color: #fff;
+}
+
+.mupay-providers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mupay-provider {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .16s, background-color .16s, box-shadow .16s;
+}
+
+.mupay-provider:hover { border-color: var(--mint-200); }
+
+.mupay-provider.active {
+  border-color: var(--g-500);
+  background: var(--mint-50);
+  box-shadow: 0 0 0 3px rgba(18, 160, 95, .12);
+}
+
+.mupay-provider-dot {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: transparent;
+}
+
+.mupay-provider.active .mupay-provider-dot {
+  border-color: var(--g-500);
+  box-shadow: inset 0 0 0 3px var(--white), inset 0 0 0 9px var(--g-500);
+}
+
+[dir="rtl"] .mupay-provider { text-align: right; }
+
+.mupay-fields { display: grid; gap: 12px; margin-bottom: 16px; }
+
+.mupay-card-fields { display: grid; gap: 12px; }
+
+.mupay-field { display: grid; gap: 6px; }
+
+.mupay-field > span {
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.mupay-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--mint-50);
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+  transition: border-color .16s, box-shadow .16s;
+}
+
+.mupay-field input:focus {
+  outline: none;
+  border-color: var(--g-500);
+  box-shadow: 0 0 0 3px rgba(18, 160, 95, .14);
+  background: var(--white);
+}
+
+.mupay-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 2px;
+  margin-bottom: 6px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.mupay-total strong { color: var(--ink); font-size: 1.2rem; letter-spacing: -.01em; }
+
+.mupay-error {
+  margin: 0 0 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(220, 38, 38, .1);
+  color: #dc2626;
+  font-size: .84rem;
+  font-weight: 600;
+}
+
+html[data-theme="dark"] .mupay-error { background: rgba(248, 113, 113, .14); color: #fca5a5; }
+
+.mupay-submit { width: 100%; margin-top: 4px; }
+.mupay-submit:disabled { opacity: .65; cursor: progress; }
+
+.mupay-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.mupay-demo {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--mint-100);
+  color: var(--g-800);
+  font-size: .74rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+html[data-theme="dark"] .mupay-demo { background: #173322; color: #9FE3BF; }
+
+.mupay-success { text-align: center; padding-top: 40px; }
+
+.mupay-success-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--g-500), var(--g-700));
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(13, 122, 74, .3);
+}
+
+.mupay-success-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mupay-success .mupay-title { margin-bottom: 10px; }
+.mupay-success .mupay-sub { margin-bottom: 18px; }
+
+@media (max-width: 520px) {
+  .mupay-view { padding: 28px 18px 22px; }
+  .mupay-plan { flex-direction: column; align-items: flex-start; }
+  .mupay-providers { grid-template-columns: 1fr; }
+  .at { padding: 9px 15px; font-size: .84rem; }
+  .pay-strip { flex-direction: column; }
+  .pay-strip-label { margin-right: 0; text-align: center; }
+}

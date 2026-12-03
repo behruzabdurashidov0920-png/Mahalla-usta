@@ -395,6 +395,53 @@ async function handleApi(req, res, url) {
     });
   }
 
+  if (route === "POST /api/payments") {
+    const body = await readJson(req);
+
+    const plan = store.PLANS[body.plan] ? body.plan : "";
+    const planDef = plan ? store.PLANS[plan] : null;
+    const billing = body.billing === "yearly" ? "yearly" : "monthly";
+    const amount = planDef ? planDef[billing] : 0;
+    const provider = ["payme", "click", "uzum", "card"].includes(body.provider)
+      ? body.provider
+      : "";
+    const phone = clean(body.phone, 24);
+    const cardLast4 = clean(body.cardLast4, 8).replace(/\D/g, "");
+    const holder = clean(body.holder, 40);
+
+    if (!planDef || amount <= 0 || !provider) {
+      return sendJson(res, 400, { error: "invalid_input" });
+    }
+
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (provider === "card") {
+      if (cardLast4.length !== 4) return sendJson(res, 400, { error: "invalid_card" });
+    } else if (phoneDigits.length !== 12) {
+      return sendJson(res, 400, { error: "invalid_phone" });
+    }
+
+    const user = currentUser(req);
+    const result = store.addPayment({
+      plan,
+      billing,
+      provider,
+      phone,
+      cardLast4,
+      holder,
+      user,
+    });
+
+    if (result.error) return sendJson(res, 400, { error: result.error });
+
+    return sendJson(res, 201, {
+      ok: true,
+      payment: result.payment,
+      subscription: result.subscription
+        ? { id: result.subscription.id, plan: result.subscription.plan, billing: result.subscription.billing }
+        : null,
+    });
+  }
+
   return false;
 }
 
