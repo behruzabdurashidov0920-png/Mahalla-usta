@@ -740,3 +740,13 @@ body.login-page {
     transition-duration: .001ms !important;
   }
 }
+
+/* Auth mode switch */
+.auth-switch { display:flex; gap:8px; margin: 0 0 18px; }
+.auth-switch-btn {
+  flex:1; padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.04); color:#cfe3d8; font:inherit; font-weight:700; cursor:pointer;
+}
+.auth-switch-btn.active { background:#1f8f5f; color:#fff; border-color:#1f8f5f; }
+.auth-switch-btn:hover:not(.active) { background: rgba(255,255,255,.08); }
+#row-name[hidden], #row-phone[hidden] { display:none !important; }

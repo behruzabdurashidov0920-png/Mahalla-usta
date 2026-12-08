@@ -89,10 +89,30 @@
       <span class="lock-badge" aria-hidden="true">
         <svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /><circle cx="12" cy="15.5" r="1.6" /></svg>
       </span>
-      <h2 data-i18n="login.welcome">Xush kelibsiz</h2>
-      <p class="card-sub" data-i18n="login.welcomeSub">Boshqaruv paneliga kirish uchun ma'lumotlaringizni kiriting.</p>
+      <h2 id="auth-title" data-i18n="login.welcome">Xush kelibsiz</h2>
+      <p class="card-sub" id="auth-sub" data-i18n="login.welcomeSub">Boshqaruv paneliga kirish uchun ma'lumotlaringizni kiriting.</p>
 
-      <form id="login-form" novalidate>
+      <div class="auth-switch">
+        <button type="button" class="auth-switch-btn active" data-auth-mode="login" data-i18n="login.modeLogin">Kirish</button>
+        <button type="button" class="auth-switch-btn" data-auth-mode="register" data-i18n="login.modeRegister">Ro'yxatdan o'tish</button>
+      </div>
+
+      <form id="login-form" novalidate data-auth-mode="login">
+        <div class="form-row" id="row-name" hidden>
+          <label for="reg-name" data-i18n="login.nameLabel">Ism familiya</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+            <input id="reg-name" name="name" type="text" placeholder="Ism familiyangiz" autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="form-row" id="row-phone" hidden>
+          <label for="reg-phone" data-i18n="login.phoneLabel">Telefon raqam</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12.81 19.8 19.8 0 0 1 1.11 4.14 2 2 0 0 1 3.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 10a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+            <input id="reg-phone" name="phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel" />
+          </div>
+        </div>
         <div class="form-row">
           <label for="login-email" data-i18n="login.emailLabel">Email yoki telefon</label>
           <div class="input-wrap">

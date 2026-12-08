@@ -229,6 +229,37 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { ok: true, user: store.publicUser(user), notifications: db.notifications });
   }
 
+  if (route === "POST /api/auth/register") {
+    const body = await readJson(req);
+
+    if (isBlocked(ip)) {
+      return sendJson(res, 429, { error: "rate_limited" });
+    }
+
+    const result = store.registerUser({
+      name: body.name,
+      email: body.email,
+      phone: body.phone,
+      password: body.password,
+      district: body.district,
+    });
+
+    if (result.error) {
+      const status =
+        result.error === "email_taken" || result.error === "phone_taken" ? 409 : 400;
+      return sendJson(res, status, { error: result.error });
+    }
+
+    const user = result.user;
+    const remember = Boolean(body.remember);
+    const maxAge = remember ? REMEMBER_MS : SESSION_MS;
+    const token = store.createToken(user, maxAge);
+
+    store.touchLogin(user);
+    res.setHeader("Set-Cookie", sessionCookie(token, remember ? maxAge / 1000 : null));
+    return sendJson(res, 201, { ok: true, user: store.publicUser(user) });
+  }
+
   if (route === "POST /api/auth/logout") {
     res.setHeader("Set-Cookie", sessionCookie("", 0));
     return sendJson(res, 200, { ok: true });
