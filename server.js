@@ -209,11 +209,24 @@ async function handleApi(req, res, url) {
 
     const remember = Boolean(body.remember);
     const maxAge = remember ? REMEMBER_MS : SESSION_MS;
-    const token = store.createToken(user, maxAge);
+    const isFirstLogin = !user.lastLoginAt;
+    const wasNewUser = isFirstLogin && user.role !== "Administrator";
 
+    const token = store.createToken(user, maxAge);
     store.touchLogin(user);
+
+    if (wasNewUser) {
+      store.addAdminNotification({
+        type: "user_registered",
+        text: `Yangi foydalanuvchi kirdi: ${user.name}`,
+        userId: user.id,
+        userName: user.name,
+        createdAt: new Date().toISOString(),
+      });
+    }
+
     res.setHeader("Set-Cookie", sessionCookie(token, remember ? maxAge / 1000 : null));
-    return sendJson(res, 200, { ok: true, user: store.publicUser(user) });
+    return sendJson(res, 200, { ok: true, user: store.publicUser(user), notifications: db.notifications });
   }
 
   if (route === "POST /api/auth/logout") {
@@ -238,6 +251,7 @@ async function handleApi(req, res, url) {
       clients: db.clients,
       subscriptions: db.subscriptions,
       stats: db.stats,
+      notifications: db.notifications,
     });
   }
 
