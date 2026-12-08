@@ -68,22 +68,26 @@
       const locationMap = window.L.map(mapElement).setView([41.2995, 69.2401], 11);
       /* OSM plitalari Toshkent bo'ylab barcha zoomlarda mavjud.
          Esri World_Street_Map yuqori zoomda "Map data not yet available" qaytarardi. */
-      const baseTiles = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        minZoom: 3,
-        maxZoom: 19,
-        maxNativeZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-      }).addTo(locationMap);
-
-      /* Plitka yuklanmasa, foydalanuvchiga jim qolmasdan xabar beramiz. */
+      const tileSources = [
+        { url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", options: { minZoom: 3, maxZoom: 19, maxNativeZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' } },
+        { url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", options: { minZoom: 3, maxZoom: 20, subdomains: "abcd", attribution: '&copy; OpenStreetMap contributors &copy; CARTO' } }
+      ];
+      let tileSourceIndex = 0;
+      let baseTiles = window.L.tileLayer(tileSources[0].url, tileSources[0].options).addTo(locationMap);
       let tileErrors = 0;
-      baseTiles.on("tileerror", () => {
-        tileErrors += 1;
-        if (tileErrors === 1) console.warn("Map tiles could not be loaded from OpenStreetMap.");
-      });
-      baseTiles.on("tileload", () => {
-        tileErrors = 0;
-      });
+      const attachTileFallback = () => {
+        baseTiles.on("tileerror", () => {
+          tileErrors += 1;
+          if (tileErrors < 4 || tileSourceIndex >= tileSources.length - 1) return;
+          tileSourceIndex += 1;
+          tileErrors = 0;
+          try { locationMap.removeLayer(baseTiles); } catch (_) {}
+          baseTiles = window.L.tileLayer(tileSources[tileSourceIndex].url, tileSources[tileSourceIndex].options).addTo(locationMap);
+          attachTileFallback();
+        });
+        baseTiles.on("tileload", () => { tileErrors = 0; });
+      };
+      attachTileFallback();
 
       const markers = window.L.layerGroup().addTo(locationMap);
       const markerIndex = new Map();
@@ -585,10 +589,26 @@
     requestMapInited = true;
 
     requestMap = window.L.map(mapEl, { zoomControl: true }).setView([41.2995, 69.2401], 12);
-    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-    }).addTo(requestMap);
+    const reqTileSources = [
+      { url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", options: { maxZoom: 19, attribution: '&copy; OpenStreetMap contributors' } },
+      { url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", options: { maxZoom: 20, subdomains: "abcd", attribution: '&copy; OpenStreetMap contributors &copy; CARTO' } }
+    ];
+    let reqTileIndex = 0;
+    let reqTileErrors = 0;
+    let reqTiles = window.L.tileLayer(reqTileSources[0].url, reqTileSources[0].options).addTo(requestMap);
+    const attachReqFallback = () => {
+      reqTiles.on("tileerror", () => {
+        reqTileErrors += 1;
+        if (reqTileErrors < 4 || reqTileIndex >= reqTileSources.length - 1) return;
+        reqTileIndex += 1;
+        reqTileErrors = 0;
+        try { requestMap.removeLayer(reqTiles); } catch (_) {}
+        reqTiles = window.L.tileLayer(reqTileSources[reqTileIndex].url, reqTileSources[reqTileIndex].options).addTo(requestMap);
+        attachReqFallback();
+      });
+      reqTiles.on("tileload", () => { reqTileErrors = 0; });
+    };
+    attachReqFallback();
 
     requestMap.on("click", (e) => {
       setRequestPin(e.latlng.lat, e.latlng.lng, { pan: false });
