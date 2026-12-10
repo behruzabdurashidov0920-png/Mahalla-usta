@@ -1474,12 +1474,13 @@ a.social-card:hover {
 
 @media (max-width: 900px) {
   .social-grid { grid-template-columns: 1fr 1fr; }
-  .social-card--soon { grid-column: 1 / -1; }
+  .social-card--instagram { grid-column: 1 / -1; }
 }
 
 @media (max-width: 620px) {
   .social-section { padding-bottom: 76px; }
   .social-grid { grid-template-columns: 1fr; }
+  .social-card--instagram { grid-column: auto; }
   .social-card--soon { grid-column: auto; }
   .social-card { padding: 16px 18px; }
   .social-card-cta { display: none; }

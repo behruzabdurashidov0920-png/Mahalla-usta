@@ -287,6 +287,7 @@
         join: "Qo'shilish",
         soon: "Tez orada",
         soonText: "Kanal tez orada ochiladi",
+        soonGroup: "Guruh tez orada ochiladi",
       },
       footer: {
         tagline: "Mahallangizning ishonchli ustalari — bir platformada. O'zbekistonda ishlab chiqilgan.",
@@ -1036,6 +1037,7 @@
         join: "Присоединиться",
         soon: "Скоро",
         soonText: "Канал скоро откроется",
+        soonGroup: "Группа скоро откроется",
       },
       footer: {
         tagline: "Надёжные мастера вашей махалли — на одной платформе. Сделано в Узбекистане.",
@@ -1785,6 +1787,7 @@
         join: "Join",
         soon: "Coming soon",
         soonText: "Channel opening soon",
+        soonGroup: "Group opening soon",
       },
       footer: {
         tagline: "Your neighborhood's trusted masters — on one platform. Made in Uzbekistan.",

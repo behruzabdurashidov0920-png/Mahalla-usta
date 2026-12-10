@@ -115,6 +115,7 @@
       join: "Katıl",
       soon: "Yakında",
       soonText: "Kanal yakında açılacak",
+      soonGroup: "Grup yakında açılacak",
     },
     footer: {
       socials: "Sosyal medya",
@@ -249,6 +250,7 @@
       join: "Қосылу",
       soon: "Жақында",
       soonText: "Арна жақында ашылады",
+      soonGroup: "Топ жақында ашылады",
     },
     footer: { socials: "Әлеуметтік желілер", tagline: "Махалаңыздың сенімді шеберлері — бір платформада. Өзбекстанда жасалған.", platform: "Платформа", company: "Компания", help: "Қолдау", about: "Біз туралы", careers: "Мансап", partnership: "Серіктестік", contact: "Байланыс", faq: "Жиі қойылатын сұрақтар", safety: "Қауіпсіздік", terms: "Пайдалану шарттары", privacy: "Құпиялылық саясаты", rights: "Барлық құқықтар қорғалған.", mobile: "Мобильді нұсқа" },
     modal: {
@@ -377,6 +379,7 @@
       join: "Кошулуу",
       soon: "Жакында",
       soonText: "Канал жакында ачылат",
+      soonGroup: "Топ жакында ачылат",
     },
     footer: { socials: "Социалдык тармактар", tagline: "Мааналаңыздын ишенимдүү усталары — бир платформада. Өзбекстанда жасалган.", platform: "Платформа", company: "Компания", help: "Колдоо", about: "Биз жөнүндө", careers: "Карьера", partnership: "Өнөктөштүк", contact: "Байланыш", faq: "Көп берилүүчү суроолор", safety: "Коопсуздук", terms: "Колдонуу шарттары", privacy: "Купуялык саясаты", rights: "Бардык укуктар корголгон.", mobile: "Мобилдик версия" },
     modal: {
@@ -505,6 +508,7 @@
       join: "Ҳамроҳ шудан",
       soon: "Ба зудӣ",
       soonText: "Канал ба зудӣ кушода мешавад",
+      soonGroup: "Гурӯҳ ба зудӣ кушода мешавад",
     },
     footer: { socials: "Шабакаҳои иҷтимоӣ", tagline: "Устодони боэътимоди маҳаллаи шумо — дар як платформа. Дар Ӯзбекистон сохта шудааст.", platform: "Платформа", company: "Ширкат", help: "Дастгирӣ", about: "Дар бораи мо", careers: "Касб", partnership: "Шарикият", contact: "Тамос", faq: "Саволҳои маъмул", safety: "Бехатарӣ", terms: "Шартҳои истифода", privacy: "Сиёсати махфият", rights: "Ҳамаи ҳуқуқҳо ҳифз шудаанд.", mobile: "Версияи мобилӣ" },
     modal: {
@@ -633,6 +637,7 @@
       join: "参加する",
       soon: "近日公開",
       soonText: "チャンネルは近日公開予定です",
+      soonGroup: "グループは近日公開予定です",
     },
     footer: { socials: "SNS", tagline: "あなたのマハラの信頼できる職人 — ひとつのプラットフォームで。ウズベキスタン製。", platform: "プラットフォーム", company: "会社", help: "サポート", about: "私たちについて", careers: "採用", partnership: "パートナーシップ", contact: "お問い合わせ", faq: "よくある質問", safety: "安全", terms: "利用規約", privacy: "プライバシーポリシー", rights: "無断転載を禁じます。", mobile: "モバイル版" },
     modal: {
@@ -761,6 +766,7 @@
       join: "참여하기",
       soon: "곧 공개",
       soonText: "채널이 곧 공개됩니다",
+      soonGroup: "그룹이 곧 공개됩니다",
     },
     footer: { socials: "소셜 미디어", tagline: "우리 마할라의 믿을 수 있는 전문가 — 하나의 플랫폼에서. 우즈베키스탄 제작.", platform: "플랫폼", company: "회사", help: "지원", about: "회사 소개", careers: "채용", partnership: "제휴", contact: "문의", faq: "자주 묻는 질문", safety: "안전", terms: "이용약관", privacy: "개인정보 처리방침", rights: "모든 권리 보유.", mobile: "모바일 버전" },
     modal: {
@@ -889,6 +895,7 @@
       join: "انضم",
       soon: "قريباً",
       soonText: "ستفتح القناة قريباً",
+      soonGroup: "ستفتح المجموعة قريباً",
     },
     footer: { socials: "وسائل التواصل الاجتماعي", tagline: "حرفيو محلّتك الموثوقون — على منصة واحدة. صُنع في أوزبكستان.", platform: "المنصة", company: "الشركة", help: "الدعم", about: "من نحن", careers: "الوظائف", partnership: "الشراكة", contact: "اتصل بنا", faq: "الأسئلة الشائعة", safety: "الأمان", terms: "شروط الاستخدام", privacy: "سياسة الخصوصية", rights: "جميع الحقوق محفوظة.", mobile: "النسخة المحمولة" },
     modal: {
