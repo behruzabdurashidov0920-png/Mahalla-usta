@@ -508,6 +508,15 @@
         sideMenu: "Bosh menyu",
         sideSystem: "Tizim",
         backToSite: "Saytga qaytish",
+        notif: {
+          title: "Bildirishnomalar",
+          readAll: "Hammasini o'qildi",
+          empty: "Hozircha bildirishnoma yo'q.",
+          newUser: "Yangi foydalanuvchi",
+          markRead: "O'qildi deb belgilash",
+          unread: "o'qilmagan",
+          allRead: "Barcha bildirishnomalar o'qildi deb belgilandi",
+        },
         search: "Qidirish...",
         view: {
           dashboardTitle: "Dashboard",
@@ -590,6 +599,7 @@
           title: "Mijozlar",
           sub: "Ro'yxatdan o'tgan foydalanuvchilar",
           chip: "{n} mijoz",
+          empty: "Hozircha ro'yxatdan o'tgan mijoz yo'q.",
         },
         th: {
           client: "Mijoz",
@@ -1237,6 +1247,15 @@
         sideMenu: "Главное меню",
         sideSystem: "Система",
         backToSite: "На сайт",
+        notif: {
+          title: "Уведомления",
+          readAll: "Прочитать все",
+          empty: "Пока нет уведомлений.",
+          newUser: "Новый пользователь",
+          markRead: "Отметить как прочитанное",
+          unread: "непрочитанных",
+          allRead: "Все уведомления отмечены как прочитанные",
+        },
         search: "Поиск...",
         view: {
           dashboardTitle: "Дашборд",
@@ -1319,6 +1338,7 @@
           title: "Клиенты",
           sub: "Зарегистрированные пользователи",
           chip: "{n} клиентов",
+          empty: "Пока нет зарегистрированных клиентов.",
         },
         th: {
           client: "Клиент",
@@ -1966,6 +1986,15 @@
         sideMenu: "Main menu",
         sideSystem: "System",
         backToSite: "Back to site",
+        notif: {
+          title: "Notifications",
+          readAll: "Mark all read",
+          empty: "No notifications yet.",
+          newUser: "New user",
+          markRead: "Mark as read",
+          unread: "unread",
+          allRead: "All notifications marked as read",
+        },
         search: "Search...",
         view: {
           dashboardTitle: "Dashboard",
@@ -2048,6 +2077,7 @@
           title: "Clients",
           sub: "Registered users",
           chip: "{n} clients",
+          empty: "No registered clients yet.",
         },
         th: {
           client: "Client",

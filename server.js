@@ -274,16 +274,41 @@ async function handleApi(req, res, url) {
   if (route === "GET /api/data") {
     const user = currentUser(req);
     if (!user) return sendJson(res, 401, { error: "unauthorized" });
+    if (user.role !== "Administrator") return sendJson(res, 403, { error: "forbidden" });
 
     return sendJson(res, 200, {
       user: store.publicUser(user),
+      users: store.listUsers(),
       orders: db.orders,
       masters: db.masters,
       clients: db.clients,
       subscriptions: db.subscriptions,
-      stats: db.stats,
-      notifications: db.notifications,
+      stats: store.adminStats(),
+      notifications: store.listNotifications(),
+      unreadNotifications: store.unreadNotificationCount(),
     });
+  }
+
+  if (route === "GET /api/notifications") {
+    const user = currentUser(req);
+    if (!user) return sendJson(res, 401, { error: "unauthorized" });
+    if (user.role !== "Administrator") return sendJson(res, 403, { error: "forbidden" });
+
+    return sendJson(res, 200, {
+      notifications: store.listNotifications(),
+      unread: store.unreadNotificationCount(),
+    });
+  }
+
+  if (route === "POST /api/notifications/read") {
+    const user = currentUser(req);
+    if (!user) return sendJson(res, 401, { error: "unauthorized" });
+    if (user.role !== "Administrator") return sendJson(res, 403, { error: "forbidden" });
+
+    const body = await readJson(req);
+    const id = typeof body.id === "string" ? body.id : "";
+    const result = store.markNotificationsRead(id);
+    return sendJson(res, 200, { ok: true, ...result });
   }
 
   if (route === "GET /api/profile") {
@@ -501,6 +526,19 @@ function serveStatic(req, res) {
 
   if (pathname === "/") pathname = "/index.html";
   if (!path.extname(pathname)) pathname += ".html";
+
+  /* Admin panel faqat administratorlar uchun. */
+  if (pathname === "/admin.html") {
+    const user = currentUser(req);
+    if (!user) {
+      res.writeHead(302, { Location: "/login.html" });
+      return res.end();
+    }
+    if (user.role !== "Administrator") {
+      res.writeHead(302, { Location: "/profile.html" });
+      return res.end();
+    }
+  }
 
   const segments = pathname.split("/");
   if (segments.some((segment) => segment.startsWith("."))) {

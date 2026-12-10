@@ -46,6 +46,11 @@
       throw new Error("unauthorized");
     }
 
+    if (response.status === 403) {
+      window.location.replace("profile.html");
+      throw new Error("forbidden");
+    }
+
     if (!response.ok) throw new Error(`http_${response.status}`);
     return response.json();
   }
@@ -141,6 +146,9 @@
   let masters = [];
   let clients = [];
   let subscriptions = [];
+  let users = [];
+  let notifications = [];
+  let unreadNotifications = 0;
   let stats = {};
   let offlineMode = false;
 
@@ -151,8 +159,13 @@
     const data = await api("/api/data");
     ({ orders, masters, clients, stats } = data);
     subscriptions = data.subscriptions || [];
+    users = data.users || [];
+    notifications = data.notifications || [];
+    unreadNotifications = Number.isFinite(data.unreadNotifications)
+      ? data.unreadNotifications
+      : notifications.filter((item) => !item.read).length;
   } catch (error) {
-    if (error.message === "unauthorized") return;
+    if (error.message === "unauthorized" || error.message === "forbidden") return;
 
     const session = readLocalSession();
     if (!session) {
@@ -171,6 +184,8 @@
     masters = DEMO_MASTERS;
     clients = DEMO_CLIENTS;
     subscriptions = DEMO_SUBSCRIPTIONS;
+    users = [];
+    notifications = [];
     stats = DEMO_STATS;
     showToast(t("admin.toast.demo"));
   }
@@ -216,7 +231,7 @@
     }
 
     const chartTotal = $("#chart-total");
-    if (chartTotal) chartTotal.textContent = t("admin.chart.total", { n: formatPrice(812) });
+    if (chartTotal) chartTotal.textContent = t("admin.chart.total", { n: formatPrice(stats.ordersTotal) });
 
     const donutTotal = $("#donut-total");
     if (donutTotal) donutTotal.textContent = formatPrice(stats.ordersTotal);
@@ -316,6 +331,35 @@
       : `<tr><td class="cell-empty" colspan="7">${t("admin.plans.empty")}</td></tr>`;
   }
 
+  const digitsOf = (value) => String(value || "").replace(/\D/g, "");
+
+  const formatPhone = (value) => {
+    const digits = digitsOf(value);
+    if (digits.length === 12 && digits.startsWith("998")) {
+      return `+998 ${digits.slice(3, 5)} ${digits.slice(5, 8)} ${digits.slice(8, 10)} ${digits.slice(10, 12)}`;
+    }
+    return value || "—";
+  };
+
+  /* Mijozlar jadvali haqiqiy ro'yxatdan o'tgan foydalanuvchilardan tuziladi. */
+  function clientRows() {
+    const clientUsers = users.filter((item) => item.role === "Mijoz");
+    if (!clientUsers.length) {
+      return clients.map((client) => ({ ...client, phone: formatPhone(client.phone) }));
+    }
+
+    return clientUsers.map((item) => {
+      const list = orders.filter((order) => digitsOf(order.phone) === digitsOf(item.phone));
+      return {
+        name: item.name,
+        phone: formatPhone(item.phone),
+        orders: list.length,
+        last: list.length ? list[0].date || list[0].time || "—" : "—",
+        status: "active",
+      };
+    });
+  }
+
   function renderTables() {
     renderOrders(orders.slice(0, 5), $("#recent-orders"));
 
@@ -342,9 +386,11 @@
       )
       .join("");
 
-    $("#clients-body").innerHTML = clients
-      .map(
-        (c) => `
+    const clientList = clientRows();
+    $("#clients-body").innerHTML = clientList.length
+      ? clientList
+          .map(
+            (c) => `
       <tr>
         <td>
           <span class="cell-user">
@@ -357,14 +403,151 @@
         <td>${c.last}</td>
         <td><span class="status ${c.status === "active" ? "st-done" : "st-canceled"}">${t(`status.${c.status}`)}</span></td>
       </tr>`
+          )
+          .join("")
+      : `<tr><td class="cell-empty" colspan="5">${t("admin.clients.empty")}</td></tr>`;
+  }
+
+  /* ---------- Notifications ---------- */
+  const escapeHtml = (value) =>
+    String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  function formatWhen(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const locale = window.MuI18n ? window.MuI18n.getLang() : "uz";
+    try {
+      return date.toLocaleString(locale, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } catch (error) {
+      return date.toLocaleString();
+    }
+  }
+
+  function updateNotifBadge() {
+    unreadNotifications = notifications.filter((item) => !item.read).length;
+    const dot = $("#notif-dot");
+    const count = $("#notif-count");
+    if (dot) dot.hidden = unreadNotifications === 0;
+    if (count) {
+      count.hidden = unreadNotifications === 0;
+      count.textContent = unreadNotifications > 9 ? "9+" : String(unreadNotifications);
+    }
+  }
+
+  function renderNotifications() {
+    const list = $("#notif-list");
+    const empty = $("#notif-empty");
+    if (!list) return;
+
+    list.innerHTML = notifications
+      .slice(0, 20)
+      .map(
+        (item) => `
+        <li class="notif-item${item.read ? "" : " unread"}" data-notif-id="${escapeHtml(item.id)}" role="button" tabindex="0" title="${escapeHtml(t("admin.notif.markRead"))}">
+          <span class="notif-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1.2-3.4 3.6-5.2 7-5.2s5.8 1.8 7 5.2" /></svg>
+          </span>
+          <span class="notif-body">
+            <strong>${escapeHtml(item.userName || t("admin.notif.newUser"))}</strong>
+            <small>${escapeHtml(item.text)}</small>
+          </span>
+          <span class="notif-time">${escapeHtml(formatWhen(item.createdAt))}</span>
+        </li>`
       )
       .join("");
+
+    if (empty) empty.hidden = notifications.length > 0;
+    updateNotifBadge();
+  }
+
+  const notifBtn = $("#notif-btn");
+  const notifPanel = $("#notif-panel");
+  const notifList = $("#notif-list");
+  const notifReadAll = $("#notif-read-all");
+
+  function toggleNotifPanel(open) {
+    if (!notifPanel || !notifBtn) return;
+    const next = typeof open === "boolean" ? open : notifPanel.hidden;
+    notifPanel.hidden = !next;
+    notifBtn.setAttribute("aria-expanded", String(next));
+  }
+
+  if (notifBtn) {
+    notifBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleNotifPanel();
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!notifPanel || notifPanel.hidden) return;
+    if (!event.target.closest(".notif-wrap")) toggleNotifPanel(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") toggleNotifPanel(false);
+  });
+
+  if (notifList) {
+    const markRead = async (item) => {
+      const target = notifications.find((entry) => entry.id === item.dataset.notifId);
+      if (!target || target.read) return;
+      try {
+        if (!offlineMode) {
+          await api("/api/notifications/read", {
+            method: "POST",
+            body: JSON.stringify({ id: target.id }),
+          });
+        }
+        target.read = true;
+        renderNotifications();
+      } catch (error) {
+        showToast(t("admin.notif.markRead"));
+      }
+    };
+
+    notifList.addEventListener("click", (event) => {
+      const item = event.target.closest("[data-notif-id]");
+      if (item) markRead(item);
+    });
+
+    notifList.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const item = event.target.closest("[data-notif-id]");
+      if (item) {
+        event.preventDefault();
+        markRead(item);
+      }
+    });
+  }
+
+  if (notifReadAll) {
+    notifReadAll.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      if (!unreadNotifications) return;
+      try {
+        if (!offlineMode) {
+          await api("/api/notifications/read", { method: "POST", body: "{}" });
+        }
+        notifications.forEach((item) => { item.read = true; });
+        renderNotifications();
+        showToast(t("admin.notif.allRead"));
+      } catch (error) {
+        showToast(t("admin.notif.markRead"));
+      }
+    });
   }
 
   function renderAll() {
     renderStats();
     renderTables();
     renderPlans();
+    renderNotifications();
   }
 
   /* ---------- Order filters ---------- */

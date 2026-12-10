@@ -126,10 +126,22 @@
           <input type="search" placeholder="Qidirish..." data-i18n-placeholder="admin.search" aria-label="Qidirish" data-i18n-aria="aria.search" />
         </label>
 
-        <button class="icon-btn bell" aria-label="Bildirishnomalar" data-i18n-aria="aria.notifications">
-          <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9Z" /><path d="M10 18.5a2 2 0 0 0 4 0" /></svg>
-          <span class="bell-dot" aria-hidden="true"></span>
-        </button>
+        <div class="notif-wrap">
+          <button class="icon-btn bell" id="notif-btn" type="button" aria-label="Bildirishnomalar" data-i18n-aria="aria.notifications" aria-expanded="false" aria-controls="notif-panel">
+            <svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9Z" /><path d="M10 18.5a2 2 0 0 0 4 0" /></svg>
+            <span class="bell-dot" id="notif-dot" aria-hidden="true" hidden></span>
+            <span class="bell-count" id="notif-count" hidden>0</span>
+          </button>
+
+          <div class="notif-panel" id="notif-panel" hidden>
+            <div class="notif-head">
+              <strong data-i18n="admin.notif.title">Bildirishnomalar</strong>
+              <button type="button" class="notif-read-all" id="notif-read-all" data-i18n="admin.notif.readAll">Hammasini o'qildi</button>
+            </div>
+            <p class="notif-empty" id="notif-empty" data-i18n="admin.notif.empty">Hozircha bildirishnoma yo'q.</p>
+            <ul class="notif-list" id="notif-list"></ul>
+          </div>
+        </div>
 
         <button class="icon-btn theme-btn" id="theme-toggle" type="button" aria-label="Rejimni almashtirish" aria-pressed="false">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6" /></svg>
